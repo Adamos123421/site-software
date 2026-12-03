@@ -81,9 +81,9 @@ export const WORKS = [
     "meta": "Projet · l'API de ce site",
     "paras": [
       "L'API de l'assistant de ce site est couverte par 19 tests automatisés avec node:test. Un faux client OpenAI les rend gratuits et rapides : ils vérifient la mémoire, chaque garde-fou et le budget de tokens sans jamais appeler le modèle.",
-      "Elle est empaquetée dans une image Docker et déployée sur Fly.io, où un contrôle de santé interroge /api/health toutes les 30 secondes. Dans une chaîne CI/CD, chaque push relance ces étapes dans l'ordre, et un test qui échoue arrête tout avant le déploiement."
+      "Elle est empaquetée dans une image Docker et déployée sur Fly.io, où un contrôle de santé interroge /api/health toutes les 30 secondes. Un workflow GitHub Actions enchaîne tout : à chaque push, il lance les tests ; sur main, s'ils passent, il déploie sur Fly.io puis vérifie que l'API répond. Un test qui échoue arrête tout avant le déploiement."
     ],
-    "tags": ["CI/CD", "node:test", "Docker", "Fly.io", "Health check", "Git"],
+    "tags": ["CI/CD", "GitHub Actions", "node:test", "Docker", "Fly.io", "Health check"],
     "demo": {
       "name": "cicd",
       "className": "d-cicd",
