@@ -665,7 +665,8 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-ui); paddi
   html:not(.force-motion) .dot.on { animation: none; }
 }
 
-/* Small phones: tighter menu, the monogram leaves room for every link */
+/* Phones: tighter menu; the hero's "Me contacter" button stands in for the Contact link */
+@media (max-width: 520px) { .top nav .nav-contact { display: none; } }
 @media (max-width: 420px) {
   .top { gap: 10px; }
   .top nav, .top-right { gap: 12px; }
