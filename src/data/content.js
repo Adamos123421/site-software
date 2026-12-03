@@ -10,7 +10,8 @@ export const SKILLS = [
   { to: 'w-hcp', title: 'LLM en local', text: "Un modèle qui tourne sur vos serveurs, sans envoyer vos données dehors, branché sur vos documents.", link: "Assistant RAG des enquêteurs de l'HCP" },
   { to: 'w-immo', title: 'Agents et serveurs MCP', text: "Des agents qui appellent vos API comme des outils, derrière une couche qui protège les identifiants.", link: 'Agents pour agences immobilières' },
   { to: 'w-study', title: 'Applications web', text: 'React côté client, Spring Boot ou Node.js côté serveur, une architecture en couches ou orientée services.', link: "Plateforme d'aide aux études" },
-  { to: 'w-scrum', title: 'Scrum', text: 'Backlog en user stories, estimation en story points, sprints suivis au Kanban et au burndown, vélocité mesurée.', link: 'Projet DonProche sur Jira' }
+  { to: 'w-scrum', title: 'Scrum', text: 'Backlog en user stories, estimation en story points, sprints suivis au Kanban et au burndown, vélocité mesurée.', link: 'Projet DonProche sur Jira' },
+  { to: 'w-cicd', title: 'Tests et CI/CD', text: "Des tests automatisés qui tournent sans clé ni coût, une image Docker, un déploiement vérifié par un contrôle de santé.", link: "Tests et déploiement de l'API" }
 ];
 
 export const CONSOLE = [
@@ -71,6 +72,23 @@ export const WORKS = [
       "className": "d-scrum",
       "label": "Démonstration d'une itération Scrum : planification de 5 stories pour 24 points, deux semaines de sprint où les stories passent de À faire à Terminé pendant que le burndown descend de 24 à 8 points, revue avec une vélocité de 16 points, puis rétrospective où la story DP-13 repart au backlog du sprint 2.",
       "ex": "Projet DonProche · sprint 1"
+    }
+  },
+  {
+    "id": "w-cicd",
+    "themes": ["methode"],
+    "title": "Tests, Docker et déploiement continu",
+    "meta": "Projet · l'API de ce site",
+    "paras": [
+      "L'API de l'assistant de ce site est couverte par 19 tests automatisés avec node:test. Un faux client OpenAI les rend gratuits et rapides : ils vérifient la mémoire, chaque garde-fou et le budget de tokens sans jamais appeler le modèle.",
+      "Elle est empaquetée dans une image Docker et déployée sur Fly.io, où un contrôle de santé interroge /api/health toutes les 30 secondes. Dans une chaîne CI/CD, chaque push relance ces étapes dans l'ordre, et un test qui échoue arrête tout avant le déploiement."
+    ],
+    "tags": ["CI/CD", "node:test", "Docker", "Fly.io", "Health check", "Git"],
+    "demo": {
+      "name": "cicd",
+      "className": "d-cicd",
+      "label": "Démonstration d'un pipeline CI/CD : un premier push fait échouer un test, rien n'est déployé. Un second push corrige le problème : les 19 tests passent, l'image Docker est construite, l'API est déployée sur Fly.io et répond au contrôle de santé.",
+      "ex": "Exemple"
     }
   },
   {
