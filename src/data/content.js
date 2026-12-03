@@ -10,7 +10,7 @@ export const SKILLS = [
   { to: 'w-hcp', title: 'LLM en local', text: "Un modèle qui tourne sur vos serveurs, sans envoyer vos données dehors, branché sur vos documents.", link: "Assistant RAG des enquêteurs de l'HCP" },
   { to: 'w-immo', title: 'Agents et serveurs MCP', text: "Des agents qui appellent vos API comme des outils, derrière une couche qui protège les identifiants.", link: 'Agents pour agences immobilières' },
   { to: 'w-study', title: 'Applications web', text: 'React côté client, Spring Boot ou Node.js côté serveur, une architecture en couches ou orientée services.', link: "Plateforme d'aide aux études" },
-  { to: 'w-scrum', title: 'Scrum', text: 'Backlog en user stories, estimation en story points, sprints suivis au Kanban et au burndown, vélocité mesurée.', link: 'Projet DonProche sur Jira' },
+  { to: 'w-scrum', title: 'Méthodes agiles', text: 'Je maîtrise les méthodes agiles, dont Scrum : user stories, story points, sprints, Kanban, burndown, revue et rétrospective.', link: "Un sprint de l'application HCP" },
   { to: 'w-cicd', title: 'Tests et CI/CD', text: "Des tests automatisés qui tournent sans clé ni coût, une image Docker, un déploiement vérifié par un contrôle de santé.", link: "Tests et déploiement de l'API" }
 ];
 
@@ -60,18 +60,17 @@ export const WORKS = [
   {
     "id": "w-scrum",
     "themes": ["methode"],
-    "title": "Scrum sur Jira : backlog, sprint et vélocité",
-    "meta": "INSEA · projet DonProche, en équipe de quatre",
+    "title": "Méthodes agiles : Scrum",
+    "meta": "Haut Commissariat au Plan · application de collecte",
     "paras": [
-      "DonProche est une plateforme de dons entre voisins, menée en Scrum sur Jira. Nous avons écrit 27 user stories au format INVEST, estimées à 113 story points sur l'échelle 1, 2, 3, 5, 8, 13 et priorisées en MoSCoW. Une story qui dépasserait 8 points est découpée.",
-      "Le sprint 1 dure deux semaines, avec un objectif : un membre peut s'inscrire, faire vérifier son profil et publier une annonce. 24 points sont engagés, suivis au Kanban et au burndown chart. 16 sont livrés selon la Definition of Done, c'est la vélocité de l'équipe, et la story non terminée repart au backlog du sprint suivant."
+      "Je maîtrise les méthodes agiles, dont Scrum : un backlog en user stories estimées en story points, des sprints courts suivis au Kanban et au burndown, une revue qui mesure la vélocité et une rétrospective qui prépare le sprint suivant."
     ],
-    "tags": ["Scrum", "Jira", "User stories INVEST", "MoSCoW", "Story points", "Burndown", "Vélocité"],
+    "tags": ["Agile", "Scrum", "Kanban", "User stories", "Story points", "Burndown", "Jira"],
     "demo": {
       "name": "scrum",
       "className": "d-scrum",
-      "label": "Démonstration d'une itération Scrum : planification de 5 stories pour 24 points, deux semaines de sprint où les stories passent de À faire à Terminé pendant que le burndown descend de 24 à 8 points, revue avec une vélocité de 16 points, puis rétrospective où la story DP-13 repart au backlog du sprint 2.",
-      "ex": "Projet DonProche · sprint 1"
+      "label": "Démonstration d'une itération Scrum sur l'application de collecte de l'HCP : planification de 5 stories pour 29 points, deux semaines de sprint où les stories passent de À faire à Terminé pendant que le burndown descend de 29 à 8 points, revue avec une vélocité de 21 points, puis rétrospective où la story de l'assistant RAG repart au backlog du sprint 2.",
+      "ex": "Exemple · application HCP"
     }
   },
   {
