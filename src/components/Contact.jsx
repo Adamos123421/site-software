@@ -12,8 +12,8 @@ export default function Contact() {
   };
   return (
     <section id="contact" className="contact">
-      <h2>Quelle tâche voulez-vous ne plus faire à la main ?</h2>
-      <p>Dites-moi ce qui prend du temps à vos équipes, je vous dis ce que l'IA peut en automatiser.</p>
+      <h2>Un poste ou un projet logiciel à me proposer ?</h2>
+      <p>Je cherche un stage de fin d'études à partir de janvier 2027, en IA, en LLM ou en développement logiciel.</p>
       <div className="contact-actions">
         <a className="btn big" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <button className="btn big ghost copy" type="button" onClick={copy} aria-live="polite">

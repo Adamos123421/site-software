@@ -46,7 +46,7 @@ function Console() {
     <div className="console h-in" style={{ '--i': 3 }}>
       <div className="c-head">
         <span className="c-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="c-title">Agents en service</span>
+        <span className="c-title">Journal des services</span>
         <button className="c-replay" type="button" onClick={play}>Rejouer</button>
       </div>
       <ol className="c-log" aria-live="off">
@@ -63,10 +63,10 @@ export default function Hero() {
   return (
     <section className="hero" id="accueil">
       <div className="hero-text">
-        <h1 className="h-in" style={{ '--i': 0 }}>Je vous aide à équiper votre entreprise avec l'IA pour automatiser vos tâches.</h1>
-        <p className="lede h-in" style={{ '--i': 1 }}>Des agents branchés sur vos outils, une IA qui lit vos mails et vos réclamations, des pipelines de données comme ceux qui chargent 48 millions de lignes par jour chez Crédit Agricole, et un ERP Odoo pensé pour vos métiers.</p>
+        <h1 className="h-in" style={{ '--i': 0 }}>Je conçois et je livre des logiciels, du LLM jusqu'à la mise en production.</h1>
+        <p className="lede h-in" style={{ '--i': 1 }}>Des assistants RAG et des agents LLM, des applications web et mobiles en microservices comme celle de l'HCP, développés en Scrum et livrés par une chaîne CI/CD qui teste avant de déployer.</p>
         <div className="cta h-in" style={{ '--i': 2 }}>
-          <a className="btn" href={`mailto:${EMAIL}`}>Parler de votre projet</a>
+          <a className="btn" href={`mailto:${EMAIL}`}>Me contacter</a>
           <a className="btn ghost" href="#travaux">Voir les réalisations</a>
         </div>
       </div>
