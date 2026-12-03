@@ -25,7 +25,7 @@ export const STAGES = {
       <ol className="sc-cycle">
       <li data-k="ph1">Planification</li><li data-k="ph2">Sprint</li><li data-k="ph3">Revue</li><li data-k="ph4">Rétrospective</li>
       </ol>
-      <p className="sc-goal"><b data-k="sprint">Sprint 1</b> · <span data-k="day">objectif : s'inscrire, faire vérifier son profil, publier une annonce</span></p>
+      <p className="sc-goal"><b data-k="sprint">Sprint 1</b> · <span data-k="day">objectif : un questionnaire envoyé du terrain s'affiche sur le web</span></p>
       <div className="sc-board">
       <div className="sc-col" data-k="todo"><h4>À faire</h4></div>
       <div className="sc-col" data-k="doing"><h4>En cours</h4></div>
@@ -37,7 +37,7 @@ export const STAGES = {
       <svg viewBox="0 0 280 150" aria-hidden="true">
       <line className="sc-axis" x1="20" y1="130" x2="270" y2="130"/>
       <line className="sc-axis" x1="20" y1="16" x2="20" y2="130"/>
-      <text x="14" y="24">24</text><text x="14" y="133">0</text><text x="270" y="145">j. 14</text>
+      <text x="14" y="24" data-k="ymax">29</text><text x="14" y="133">0</text><text x="270" y="145">j. 14</text>
       <line className="sc-ideal" x1="20" y1="20" x2="270" y2="130"/>
       <polyline className="sc-real" data-k="burn" points="20,20"/>
       </svg>
