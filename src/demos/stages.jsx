@@ -1,6 +1,36 @@
 /* The stage of each demo: the elements its scene in engine.js animates (found by data-k). */
 
 export const STAGES = {
+  hcpapp: () => (
+    <>
+      <div className="phone sm hp-phone">
+      <div className="app-head">Collecte HCP <small>mobile</small></div>
+      <div className="form">
+      <div className="field"><label>Région</label><div className="inp" data-k="f1"></div></div>
+      <div className="field"><label>Taille du ménage</label><div className="inp" data-k="f2"></div></div>
+      <div className="field"><label>Situation des actifs</label><div className="inp" data-k="f3"></div></div>
+      </div>
+      <span className="hp-send" data-k="send">Envoyer</span>
+      <span className="hp-sent fx" data-k="sent">Questionnaire envoyé</span>
+      </div>
+      <div className="chain hp-chain">
+      <div className="node" data-k="n1"><b>Service Collecte · C</b><code data-k="c1"></code></div>
+      <div className="link" data-k="l1"></div>
+      <div className="node" data-k="n2"><b>Service Données · C</b><code data-k="c2"></code></div>
+      <div className="link" data-k="l2"></div>
+      <div className="node" data-k="n3"><b>PostgreSQL</b><code data-k="c3"></code></div>
+      <small className="svc-l">conteneurs Docker · appels gRPC</small>
+      </div>
+      <div className="hp-web">
+      <div className="app-head">Tableau de bord <small>web</small></div>
+      <div className="hp-count"><b data-k="count">1 246</b><span>questionnaires reçus</span></div>
+      <ol className="hp-rows" data-k="rows">
+      <li><b>Oriental</b><span>ménage de 5 · 09:12</span></li>
+      <li><b>Souss-Massa</b><span>ménage de 3 · 09:05</span></li>
+      </ol>
+      </div>
+    </>
+  ),
   api: () => (
     <>
       <div className="api-io">
