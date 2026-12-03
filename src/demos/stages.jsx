@@ -1,6 +1,36 @@
 /* The stage of each demo: the elements its scene in engine.js animates (found by data-k). */
 
 export const STAGES = {
+  scrum: () => (
+    <>
+      <ol className="sc-cycle">
+      <li data-k="ph1">Planification</li><li data-k="ph2">Sprint</li><li data-k="ph3">Revue</li><li data-k="ph4">Rétrospective</li>
+      </ol>
+      <p className="sc-goal"><b data-k="sprint">Sprint 1</b> · <span data-k="day">objectif : s'inscrire, faire vérifier son profil, publier une annonce</span></p>
+      <div className="sc-board">
+      <div className="sc-col" data-k="todo"><h4>À faire</h4></div>
+      <div className="sc-col" data-k="doing"><h4>En cours</h4></div>
+      <div className="sc-col" data-k="done"><h4>Terminé</h4></div>
+      </div>
+      <div className="sc-side">
+      <div className="sc-burn">
+      <div className="pane-h">Burndown · points restants</div>
+      <svg viewBox="0 0 280 150" aria-hidden="true">
+      <line className="sc-axis" x1="20" y1="130" x2="270" y2="130"/>
+      <line className="sc-axis" x1="20" y1="16" x2="20" y2="130"/>
+      <text x="14" y="24">24</text><text x="14" y="133">0</text><text x="270" y="145">j. 14</text>
+      <line className="sc-ideal" x1="20" y1="20" x2="270" y2="130"/>
+      <polyline className="sc-real" data-k="burn" points="20,20"/>
+      </svg>
+      </div>
+      <div className="kpi-row">
+      <div className="kpi" data-k="k1"><b data-k="v1">0</b><span>engagés</span></div>
+      <div className="kpi" data-k="k2"><b data-k="v2">0</b><span>livrés, vélocité</span></div>
+      <div className="kpi" data-k="k3"><b data-k="v3">0</b><span>reportés</span></div>
+      </div>
+      </div>
+    </>
+  ),
   hcpapp: () => (
     <>
       <div className="phone sm hp-phone">
