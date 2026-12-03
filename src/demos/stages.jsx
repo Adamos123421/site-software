@@ -1,6 +1,25 @@
 /* The stage of each demo: the elements its scene in engine.js animates (found by data-k). */
 
 export const STAGES = {
+  cicd: () => (
+    <>
+      <div className="ci-commits">
+      <div className="pane-h">git push · main</div>
+      <ol data-k="commits"></ol>
+      </div>
+      <div className="ci-run">
+      <div className="pane-h" data-k="runh">Pipeline</div>
+      <ol className="ci-steps">
+      <li data-k="j1"><b>Installation</b><span>npm ci</span></li>
+      <li data-k="j2"><b>Tests</b><span data-k="tests">node --test</span></li>
+      <li data-k="j3"><b>Image Docker</b><span>docker build</span></li>
+      <li data-k="j4"><b>Déploiement</b><span>fly deploy</span></li>
+      <li data-k="j5"><b>Contrôle de santé</b><span>GET /api/health</span></li>
+      </ol>
+      <div className="ci-out fx" data-k="out"></div>
+      </div>
+    </>
+  ),
   scrum: () => (
     <>
       <ol className="sc-cycle">
