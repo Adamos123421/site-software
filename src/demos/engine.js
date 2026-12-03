@@ -95,6 +95,40 @@ function rel(root, el) {
 
 export const DEMOS = {
 
+  /* HCP collection app: phone form, C microservices in gRPC, PostgreSQL, web dashboard. */
+  hcpapp: {
+    reset(s) {
+      ['f1', 'f2', 'f3', 'c1', 'c2', 'c3'].forEach(k => { s.$(k).textContent = ''; });
+      s.$('count').textContent = '1 246';
+      const fresh = s.root.querySelector('.hp-rows li.new');
+      if (fresh) fresh.remove();
+    },
+    async play(s) {
+      await s.wait(400);
+      await s.type(s.$('f1'), 'Fès-Meknès', 40);
+      await s.type(s.$('f2'), '4 personnes', 40);
+      await s.type(s.$('f3'), '2 en emploi, 1 au chômage', 30);
+      await s.wait(300); s.on('send'); s.$('send').classList.add('press');
+      await s.wait(200); s.$('send').classList.remove('press'); s.on('sent');
+      await s.wait(300); s.on('n1');
+      await s.type(s.$('c1'), 'gRPC · Collecte.Soumettre', 16);
+      await s.wait(200); s.on('l1');
+      await s.wait(320); s.on('n2');
+      await s.type(s.$('c2'), 'gRPC · Donnees.Enregistrer', 16);
+      await s.wait(200); s.on('l2');
+      await s.wait(320); s.on('n3');
+      await s.type(s.$('c3'), 'INSERT questionnaire n° 1 247', 16);
+      await s.wait(400);
+      s.$('count').textContent = '1 247';
+      s.$('count').parentElement.classList.add('hot');
+      const li = document.createElement('li');
+      li.className = 'new';
+      li.innerHTML = '<b>Fès-Meknès</b><span>ménage de 4 · à l\'instant</span>';
+      s.$('rows').prepend(li);
+      await raf(); li.classList.add('on');
+    }
+  },
+
   /* This site's API: one good question goes through every check, then a misuse is refused. */
   api: {
     runs: [
