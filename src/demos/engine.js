@@ -146,18 +146,19 @@ export const DEMOS = {
     }
   },
 
-  /* One Scrum iteration of the DonProche project, with the figures of its sprint 1 report.
-     The days the stories start and finish are illustrative; the totals are the real ones. */
+  /* One Scrum iteration of the HCP collection app. Stories, points and days are an
+     illustration; every figure on screen is computed from this list. */
   scrum: {
     stories: [
-      { key: 'DP-9', title: 'Créer un compte', pts: 3, start: 1, end: 4 },
-      { key: 'DP-10', title: 'Confirmer son numéro par SMS', pts: 3, start: 1, end: 6 },
-      { key: 'DP-11', title: 'Badge « Profil vérifié »', pts: 5, start: 3, end: 9 },
-      { key: 'DP-12', title: "Vérifier une pièce d'identité", pts: 5, start: 5, end: 12 },
-      { key: 'DP-13', title: 'Publier une annonce de don', pts: 8, start: 2, end: null }
+      { key: 'HCP-1', title: 'Formulaire de collecte mobile', pts: 5, start: 1, end: 5 },
+      { key: 'HCP-2', title: 'Service Collecte en gRPC', pts: 5, start: 1, end: 7 },
+      { key: 'HCP-3', title: 'Enregistrement PostgreSQL', pts: 3, start: 4, end: 9 },
+      { key: 'HCP-4', title: 'Tableau de bord web', pts: 8, start: 6, end: 13 },
+      { key: 'HCP-5', title: 'Assistant RAG des enquêteurs', pts: 8, start: 3, end: null }
     ],
-    goal: "objectif : s'inscrire, faire vérifier son profil, publier une annonce",
+    goal: "objectif : un questionnaire envoyé du terrain s'affiche sur le web",
     init(s) {
+      s.$('ymax').textContent = this.stories.reduce((n, st) => n + st.pts, 0);
       s.root.querySelectorAll('.sc-card').forEach(c => c.remove());
       this.cards = this.stories.map(st => {
         const c = document.createElement('div');
@@ -194,17 +195,21 @@ export const DEMOS = {
     },
     async play(s) {
       const phase = async k => { ['ph1', 'ph2', 'ph3', 'ph4'].forEach(p => s.$(p).classList.toggle('on', p === k)); };
-      const x = d => 20 + d * 250 / 14, y = p => 130 - p * 110 / 24;
+      const total = this.stories.reduce((n, st) => n + st.pts, 0);
+      const done = this.stories.filter(st => st.end).reduce((n, st) => n + st.pts, 0);
+      const late = this.stories.find(st => !st.end);
+      const card = this.cards[this.stories.indexOf(late)];
+      const x = d => 20 + d * 250 / 14, y = p => 130 - p * 110 / total;
 
-      // Planning: the team commits to 24 points
+      // Planning: the team commits to the sprint backlog
       await s.wait(300); phase('ph1');
       for (const c of this.cards) { c.classList.add('on'); await s.wait(160); }
-      await s.count(s.$('v1'), 24, 700);
+      await s.count(s.$('v1'), total, 700);
       await s.wait(700);
 
       // Sprint: 14 days, the burndown follows the remaining points
       phase('ph2');
-      let left = 24;
+      let left = total;
       const pts = ['20,20'];
       for (let d = 1; d <= 14; d++) {
         s.$('day').textContent = `jour ${d} sur 14`;
@@ -217,25 +222,24 @@ export const DEMOS = {
         await s.wait(420);
       }
 
-      // Review: 16 points delivered, DP-13 not done
+      // Review: what meets the Definition of Done is the velocity; the rest is not done
       await s.wait(300); phase('ph3');
-      s.$('day').textContent = 'revue : 4 stories terminées selon la Definition of Done';
-      await s.count(s.$('v2'), 16, 700);
+      s.$('day').textContent = `revue : ${this.stories.length - 1} stories terminées selon la Definition of Done`;
+      await s.count(s.$('v2'), done, 700);
       s.$('k2').classList.add('hot');
-      const dp13 = this.cards[4];
-      dp13.classList.add('bad'); dp13.querySelector('em').textContent = 'non terminée';
-      s.$('v3').textContent = '8';
+      card.classList.add('bad'); card.querySelector('em').textContent = 'non terminée';
+      s.$('v3').textContent = String(late.pts);
       await s.wait(1300);
 
-      // Retrospective: DP-13 goes back to the backlog, sprint 2 is planned on a velocity of 16
+      // Retrospective: the unfinished story goes back, the next sprint is planned on the velocity
       phase('ph4');
-      s.$('day').textContent = 'rétrospective : DP-13 repart au backlog';
+      s.$('day').textContent = `rétrospective : ${late.key} repart au backlog`;
       await s.wait(700);
-      dp13.classList.remove('bad'); dp13.querySelector('em').textContent = 'sprint 2';
-      this.move(dp13, s.$('todo'));
+      card.classList.remove('bad'); card.querySelector('em').textContent = 'sprint 2';
+      this.move(card, s.$('todo'));
       await s.wait(900);
       s.$('sprint').textContent = 'Sprint 2';
-      s.$('day').textContent = 'planifié sur une vélocité de 16 points';
+      s.$('day').textContent = `planifié sur une vélocité de ${done} points`;
     },
     hold: 2600
   },
