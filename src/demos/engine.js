@@ -95,6 +95,100 @@ function rel(root, el) {
 
 export const DEMOS = {
 
+  /* One Scrum iteration of the DonProche project, with the figures of its sprint 1 report.
+     The days the stories start and finish are illustrative; the totals are the real ones. */
+  scrum: {
+    stories: [
+      { key: 'DP-9', title: 'Créer un compte', pts: 3, start: 1, end: 4 },
+      { key: 'DP-10', title: 'Confirmer son numéro par SMS', pts: 3, start: 1, end: 6 },
+      { key: 'DP-11', title: 'Badge « Profil vérifié »', pts: 5, start: 3, end: 9 },
+      { key: 'DP-12', title: "Vérifier une pièce d'identité", pts: 5, start: 5, end: 12 },
+      { key: 'DP-13', title: 'Publier une annonce de don', pts: 8, start: 2, end: null }
+    ],
+    goal: "objectif : s'inscrire, faire vérifier son profil, publier une annonce",
+    init(s) {
+      s.root.querySelectorAll('.sc-card').forEach(c => c.remove());
+      this.cards = this.stories.map(st => {
+        const c = document.createElement('div');
+        c.className = 'sc-card';
+        c.innerHTML = '<code></code><span></span><b></b><em></em>';
+        c.querySelector('code').textContent = st.key;
+        c.querySelector('span').textContent = st.title;
+        c.querySelector('b').textContent = st.pts;
+        return c;
+      });
+    },
+    reset(s) {
+      this.cards.forEach(c => {
+        s.$('todo').appendChild(c);
+        c.style.transition = c.style.transform = '';
+        c.querySelector('em').textContent = '';
+      });
+      s.$('v1').textContent = '0';
+      ['v2', 'v3'].forEach(k => { s.$(k).textContent = '–'; });
+      s.$('burn').setAttribute('points', '20,20');
+      s.$('sprint').textContent = 'Sprint 1';
+      s.$('day').textContent = this.goal;
+    },
+    move(card, col) {
+      const a = card.getBoundingClientRect();
+      col.appendChild(card);
+      if (REDUCE) return;
+      const b = card.getBoundingClientRect();
+      card.style.transition = 'none';
+      card.style.transform = `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
+      void card.offsetWidth;
+      card.style.transition = 'transform 600ms var(--ease-in-out), border-color 300ms ease, background-color 300ms ease, opacity 300ms ease';
+      card.style.transform = '';
+    },
+    async play(s) {
+      const phase = async k => { ['ph1', 'ph2', 'ph3', 'ph4'].forEach(p => s.$(p).classList.toggle('on', p === k)); };
+      const x = d => 20 + d * 250 / 14, y = p => 130 - p * 110 / 24;
+
+      // Planning: the team commits to 24 points
+      await s.wait(300); phase('ph1');
+      for (const c of this.cards) { c.classList.add('on'); await s.wait(160); }
+      await s.count(s.$('v1'), 24, 700);
+      await s.wait(700);
+
+      // Sprint: 14 days, the burndown follows the remaining points
+      phase('ph2');
+      let left = 24;
+      const pts = ['20,20'];
+      for (let d = 1; d <= 14; d++) {
+        s.$('day').textContent = `jour ${d} sur 14`;
+        this.stories.forEach((st, i) => {
+          if (st.start === d) this.move(this.cards[i], s.$('doing'));
+          if (st.end === d) { this.move(this.cards[i], s.$('done')); this.cards[i].classList.add('done'); left -= st.pts; }
+        });
+        pts.push(`${x(d).toFixed(1)},${y(left).toFixed(1)}`);
+        s.$('burn').setAttribute('points', pts.join(' '));
+        await s.wait(420);
+      }
+
+      // Review: 16 points delivered, DP-13 not done
+      await s.wait(300); phase('ph3');
+      s.$('day').textContent = 'revue : 4 stories terminées selon la Definition of Done';
+      await s.count(s.$('v2'), 16, 700);
+      s.$('k2').classList.add('hot');
+      const dp13 = this.cards[4];
+      dp13.classList.add('bad'); dp13.querySelector('em').textContent = 'non terminée';
+      s.$('v3').textContent = '8';
+      await s.wait(1300);
+
+      // Retrospective: DP-13 goes back to the backlog, sprint 2 is planned on a velocity of 16
+      phase('ph4');
+      s.$('day').textContent = 'rétrospective : DP-13 repart au backlog';
+      await s.wait(700);
+      dp13.classList.remove('bad'); dp13.querySelector('em').textContent = 'sprint 2';
+      this.move(dp13, s.$('todo'));
+      await s.wait(900);
+      s.$('sprint').textContent = 'Sprint 2';
+      s.$('day').textContent = 'planifié sur une vélocité de 16 points';
+    },
+    hold: 2600
+  },
+
   /* HCP collection app: phone form, C microservices in gRPC, PostgreSQL, web dashboard. */
   hcpapp: {
     reset(s) {
