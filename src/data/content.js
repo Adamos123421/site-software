@@ -4,6 +4,7 @@ export const EMAIL = 'adamsirri45@gmail.com';
 
 /* What I can do, each pointing to the work that proves it. */
 export const SKILLS = [
+  { to: 'w-api', title: 'Backends et API', text: "Des API Node.js testées, protégées et déployées, comme celle qui répond dans le chat de ce site.", link: "L'API de l'assistant de ce site" },
   { to: 'w-rag', title: 'LLM et RAG', text: "Des assistants qui retrouvent l'information dans vos documents avant de répondre, avec un reranker quand la précision compte.", link: 'Classification par RAG, HCP' },
   { to: 'w-hcp', title: 'LLM en local', text: "Un modèle qui tourne sur vos serveurs, sans envoyer vos données dehors, branché sur vos documents.", link: "Assistant RAG des enquêteurs de l'HCP" },
   { to: 'w-immo', title: 'Agents et serveurs MCP', text: "Des agents qui appellent vos API comme des outils, derrière une couche qui protège les identifiants.", link: 'Agents pour agences immobilières' },
@@ -19,6 +20,23 @@ export const CONSOLE = [
 ];
 
 export const WORKS = [
+  {
+    "id": "w-api",
+    "themes": ["ia", "apps"],
+    "title": "L'API de l'assistant de ce site",
+    "meta": "Projet · Node.js et OpenAI · en ligne",
+    "paras": [
+      "Le chat en bas à droite parle à une API que j'ai écrite en Node.js avec Express. Elle répond aux questions sur mon parcours à partir de mon profil, avec l'API Responses d'OpenAI, et garde la mémoire de chaque conversation.",
+      "Chaque message passe des contrôles écrits dans le code, qui tiennent même si le modèle se laisse convaincre : modération avant le modèle, budget de tokens par visiteur et pour tout le site, détection d'une fuite des instructions, et conversation fermée après trois messages refusés. 19 tests la vérifient avec un faux client OpenAI, sans clé ni coût."
+    ],
+    "tags": ["Node.js", "Express", "OpenAI", "Garde-fous", "node:test", "Docker", "Fly.io"],
+    "demo": {
+      "name": "api",
+      "className": "d-api",
+      "label": "Démonstration : une question sur le parcours d'Adam traverse les contrôles de l'API et reçoit une réponse gardée en mémoire. Puis une demande de script Python est refusée, comptée comme avertissement et pas gardée en mémoire.",
+      "ex": "Exemple"
+    }
+  },
   {
     "id": "w-rag",
     "themes": ["ia"],
