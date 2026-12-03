@@ -1,44 +1,6 @@
 /* The stage of each demo: the elements its scene in engine.js animates (found by data-k). */
 
 export const STAGES = {
-  mail: () => (
-    <>
-      <div className="inbox">
-      <div className="pane-h">Boîte de réception</div>
-      <ul className="mails" data-k="mails"></ul>
-      </div>
-      <div className="board">
-      <div className="pane-h">Tableau de bord</div>
-      <div className="kpi-row">
-      <div className="kpi"><b data-k="c1">0</b><span>Réclamations</span></div>
-      <div className="kpi"><b data-k="c2">0</b><span>Questions</span></div>
-      <div className="kpi"><b data-k="c3">0</b><span>Ventes</span></div>
-      </div>
-      <p className="claims-h">Réclamations à traiter</p>
-      <ol className="claims" data-k="claims"></ol>
-      </div>
-    </>
-  ),
-  odoo: () => (
-    <>
-      <div className="mods">
-      <span className="mod" data-k="m1">CRM</span><span className="mod" data-k="m2">Ventes</span><span className="mod" data-k="m3">Stock</span><span className="mod" data-k="m4">Facturation</span><span className="mod" data-k="m5">Achats</span><span className="mod" data-k="m6">RH</span>
-      </div>
-      <div className="o-mail fx" data-k="mail"><span className="o-from">Hôtel Atlas</span><span>Bonjour, pouvez-vous nous faire un devis pour 40 chaises livrées en mai ?</span></div>
-      <div className="stages">
-      <span className="stage" data-k="s1">Opportunité créée</span>
-      <span className="stage" data-k="s2">Client lié, stock vérifié</span>
-      <span className="stage" data-k="s3">Devis préparé</span>
-      </div>
-      <div className="kanban">
-      <div className="col" data-k="colA"><h4>Nouveau</h4><div className="lead"><b>Café Central</b><span>Machines à café</span></div></div>
-      <div className="col" data-k="colB"><h4>Qualifié</h4><div className="lead"><b>Clinique Anfa</b><span>12 bureaux</span></div></div>
-      <div className="col" data-k="colC"><h4>Proposition</h4><div className="lead"><b>Riad Dar Nour</b><span>Linge de maison</span></div></div>
-      <div className="col" data-k="colD"><h4>Gagné</h4><div className="lead"><b>Studio Lumière</b><span>Éclairage</span></div></div>
-      </div>
-      <small className="o-l">ERP Odoo · pipeline du module CRM</small>
-    </>
-  ),
   immo: () => (
     <>
       <div className="phone">
@@ -190,37 +152,6 @@ export const STAGES = {
       <div className="bubble in fx" data-k="a"><span data-k="atext"></span></div>
       </div>
       </div>
-    </>
-  ),
-  bank: () => (
-    <>
-      <div className="dag">
-      <span className="task" data-k="t1">Scraping</span><i data-k="e1"></i>
-      <span className="task" data-k="t2">PostgreSQL · dbt</span><i data-k="e2"></i>
-      <span className="task" data-k="t3">Nettoyage Python</span><i data-k="e3"></i>
-      <span className="task" data-k="t4">Sentiment NLP</span>
-      </div>
-      <small className="dag-l">DAG Airflow · Docker</small>
-      <div className="reviews" data-k="reviews"></div>
-      <div className="branches">
-      <div className="br"><b>Agence Maârif</b><div className="bar"><i className="pos" data-k="bp1"></i><i className="neg" data-k="bn1"></i></div></div>
-      <div className="br"><b>Agence Agdal</b><div className="bar"><i className="pos" data-k="bp2"></i><i className="neg" data-k="bn2"></i></div></div>
-      </div>
-    </>
-  ),
-  svm: () => (
-    <>
-      <svg viewBox="0 0 300 190" data-k="plot" aria-hidden="true">
-      <g data-k="pts"></g>
-      <path className="bd" data-k="b1" d="M60,60 C120,30 200,70 190,120 C180,165 90,170 60,130 C40,100 40,75 60,60 Z"/>
-      <path className="bd" data-k="b2" d="M70,55 C150,20 230,90 200,140 C170,185 70,160 55,120 C45,90 50,65 70,55 Z"/>
-      <path className="bd best" data-k="b3" d="M62,62 C110,32 175,48 185,92 C195,135 150,168 100,158 C60,150 38,118 44,92 C48,76 52,68 62,62 Z"/>
-      </svg>
-      <div className="svm-foot">
-      <span className="trial" data-k="trial">grid search</span>
-      <div className="recall"><span>rappel</span><div className="rbar"><i data-k="rbar"></i></div><b data-k="rval">·</b></div>
-      </div>
-      <div className="legend"><span><i className="b"></i>bénigne</span><span><i className="m"></i>maligne</span></div>
     </>
   ),
   attn: () => (

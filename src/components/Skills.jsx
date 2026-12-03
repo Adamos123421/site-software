@@ -1,13 +1,13 @@
-import { OFFERS } from '../data/content.js';
+import { SKILLS } from '../data/content.js';
 
 const Arrow = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg>;
 
-export default function Offers() {
+export default function Skills() {
   return (
-    <section id="offre" className="offer">
-      <h2 className="sec-title">Ce que l'IA peut faire pour votre entreprise</h2>
+    <section id="competences" className="offer">
+      <h2 className="sec-title">Ce que je sais faire</h2>
       <ol className="offer-list">
-        {OFFERS.map(o => (
+        {SKILLS.map(o => (
           <li key={o.to}>
             <a href={`#${o.to}`}>
               <b>{o.title}</b>
