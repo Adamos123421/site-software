@@ -1,6 +1,25 @@
 /* The stage of each demo: the elements its scene in engine.js animates (found by data-k). */
 
 export const STAGES = {
+  api: () => (
+    <>
+      <div className="api-io">
+      <div className="pane-h">Requête</div>
+      <code className="api-req"><b>POST</b> /api/chat</code>
+      <div className="api-msg" data-k="msg"></div>
+      <div className="pane-h">Réponse</div>
+      <div className="api-res fx" data-k="res"><code data-k="status"></code><span data-k="rtext"></span><small data-k="hdr"></small></div>
+      </div>
+      <ol className="api-steps">
+      <li data-k="p1"><b>CORS et limite de débit</b><span>site autorisé · 10 messages par minute</span></li>
+      <li data-k="p2"><b>Modération</b><span>avant le modèle</span></li>
+      <li data-k="p3"><b>Budget de tokens</b><span>coût maximal réservé avant l'appel</span></li>
+      <li data-k="p4"><b>LLM</b><span>profil d'Adam dans les instructions</span></li>
+      <li data-k="p5"><b>Garde-fous</b><span data-k="d5">fuite des instructions · refus</span></li>
+      <li data-k="p6"><b>Mémoire</b><span data-k="d6">20 derniers messages</span></li>
+      </ol>
+    </>
+  ),
   immo: () => (
     <>
       <div className="phone">
