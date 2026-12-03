@@ -5,6 +5,7 @@ export const EMAIL = 'adamsirri45@gmail.com';
 /* What I can do, each pointing to the work that proves it. */
 export const SKILLS = [
   { to: 'w-api', title: 'Backends et API', text: "Des API Node.js testées, protégées et déployées, comme celle qui répond dans le chat de ce site.", link: "L'API de l'assistant de ce site" },
+  { to: 'w-hcpapp', title: 'Microservices et gRPC', text: 'Un backend en C découpé en services Docker qui se parlent en gRPC, derrière une application mobile et un tableau de bord web.', link: "Application de collecte de l'HCP" },
   { to: 'w-rag', title: 'LLM et RAG', text: "Des assistants qui retrouvent l'information dans vos documents avant de répondre, avec un reranker quand la précision compte.", link: 'Classification par RAG, HCP' },
   { to: 'w-hcp', title: 'LLM en local', text: "Un modèle qui tourne sur vos serveurs, sans envoyer vos données dehors, branché sur vos documents.", link: "Assistant RAG des enquêteurs de l'HCP" },
   { to: 'w-immo', title: 'Agents et serveurs MCP', text: "Des agents qui appellent vos API comme des outils, derrière une couche qui protège les identifiants.", link: 'Agents pour agences immobilières' },
@@ -34,6 +35,23 @@ export const WORKS = [
       "name": "api",
       "className": "d-api",
       "label": "Démonstration : une question sur le parcours d'Adam traverse les contrôles de l'API et reçoit une réponse gardée en mémoire. Puis une demande de script Python est refusée, comptée comme avertissement et pas gardée en mémoire.",
+      "ex": "Exemple"
+    }
+  },
+  {
+    "id": "w-hcpapp",
+    "themes": ["apps"],
+    "title": "Application de collecte statistique de l'HCP, web et mobile",
+    "meta": "Haut Commissariat au Plan · stage 2026",
+    "paras": [
+      "J'ai développé entièrement l'application avec laquelle les enquêteurs remplissent les questionnaires sur le terrain, depuis leur téléphone, et que l'équipe suit depuis le web.",
+      "Le backend est écrit en C, avec PostgreSQL. Il est découpé en microservices conteneurisés avec Docker, qui communiquent en gRPC : chaque service garde un seul rôle. L'assistant RAG des enquêteurs est l'un d'eux."
+    ],
+    "tags": ["C", "PostgreSQL", "gRPC", "Docker", "Microservices", "Web et mobile"],
+    "demo": {
+      "name": "hcpapp",
+      "className": "d-hcpapp",
+      "label": "Démonstration : un enquêteur remplit un questionnaire sur son téléphone et l'envoie, le service Collecte le transmet en gRPC au service Données qui l'enregistre dans PostgreSQL, et le tableau de bord web l'affiche.",
       "ex": "Exemple"
     }
   },
