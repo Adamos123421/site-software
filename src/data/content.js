@@ -2,138 +2,33 @@
 
 export const EMAIL = 'adamsirri45@gmail.com';
 
-export const OFFERS = [
-  { to: 'w-immo', title: 'Des agents branchés sur vos outils', text: "Vos équipes leur confient une tâche depuis WhatsApp, et l'agent l'exécute dans votre CRM.", link: 'Agents pour agences immobilières' },
-  { to: 'w-hcp', title: 'Des assistants qui répondent à partir de vos documents', text: 'Statistiques, catalogue, qualité des données : la réponse vient de vos sources, calcul compris.', link: "Assistant sur les statistiques de l'HCP" },
-  { to: 'w-osint', title: 'Des recherches en sources ouvertes, recoupées', text: "L'IA cherche dans les sources publiques, recoupe chaque fait et le cite, en respectant la vie privée.", link: "Outil d'OSINT pour journalistes" },
-  { to: 'w-mail', title: 'Vos mails et réclamations lus, résumés et réunis', text: "L'IA classe chaque mail, le résume, explique ce que le client attend et remplit un seul tableau de bord.", link: 'Processus mails et réclamations' },
-  { to: 'w-ca', title: 'Des pipelines et des tableaux de bord fiables', text: 'Vos données arrivent chaque jour, contrôlées, avec une alerte quand un volume baisse.', link: 'Assistant qualité des données, Crédit Agricole' },
-  { to: 'w-odoo', title: 'Un ERP architecturé selon vos besoins métier', text: "J'analyse vos métiers, je choisis et configure les modules Odoo qu'il vous faut, puis je les relie entre eux et à l'IA.", link: 'ERP Odoo' }
+/* What I can do, each pointing to the work that proves it. */
+export const SKILLS = [
+  { to: 'w-rag', title: 'LLM et RAG', text: "Des assistants qui retrouvent l'information dans vos documents avant de répondre, avec un reranker quand la précision compte.", link: 'Classification par RAG, HCP' },
+  { to: 'w-hcp', title: 'LLM en local', text: "Un modèle qui tourne sur vos serveurs, sans envoyer vos données dehors, branché sur vos documents.", link: "Assistant RAG des enquêteurs de l'HCP" },
+  { to: 'w-immo', title: 'Agents et serveurs MCP', text: "Des agents qui appellent vos API comme des outils, derrière une couche qui protège les identifiants.", link: 'Agents pour agences immobilières' },
+  { to: 'w-study', title: 'Applications web', text: 'React côté client, Spring Boot ou Node.js côté serveur, une architecture en couches ou orientée services.', link: "Plateforme d'aide aux études" }
 ];
 
 export const CONSOLE = [
-  ['09:41', 'WhatsApp', "Fiche de l'appartement 308 Hills envoyée à l'agent"],
-  ['09:42', 'HCP', 'Taux de chômage à Fès calculé'],
-  ['09:43', 'Boutique', 'Théière en argent proposée au client'],
-  ['09:44', 'Alerte', 'Domaine B sous son propre historique', true],
-  ['09:45', 'Mail', 'Réclamation résumée et ajoutée au tableau de bord'],
-  ['09:46', 'Odoo', 'Opportunité Hôtel Atlas créée, devis préparé']
+  ['09:41', 'RAG', '10 candidats remontés, le reranker BGE retient Coursier'],
+  ['09:42', 'MCP', 'crm.get_property appelé, fiche 308 Hills renvoyée'],
+  ['09:43', 'LLM', 'Taux de chômage à Fès calculé à partir des documents'],
+  ['09:44', 'OSINT', 'Annuaire de données personnelles bloqué', true],
+  ['09:45', 'Spring', 'Théière en argent trouvée dans le catalogue']
 ];
 
-/* group: "processus" = offers shown as business processes, "travaux" = past work. */
 export const WORKS = [
   {
-    "id": "w-mail",
-    "group": "processus",
-    "title": "Mails et réclamations : lus, résumés, sur un seul tableau de bord",
-    "meta": "Offre · processus métier",
-    "paras": [
-      "Une IA lit chaque mail entrant et reconnaît une réclamation, une question ou une demande commerciale. Elle la résume en une ligne et explique ce que le client attend, avec l'action à mener.",
-      "Tout arrive sur le même tableau de bord, trié par priorité, pour que votre équipe traite d'abord ce qui compte au lieu de trier sa boîte de réception."
-    ],
-    "tags": [
-      "LLM",
-      "Boîte mail",
-      "Classification",
-      "Résumé",
-      "Tableau de bord"
-    ],
-    "demo": {
-      "name": "mail",
-      "className": "d-mail",
-      "label": "Démonstration : quatre mails arrivent, l'IA les classe en réclamation, question ou vente, les résume, et le tableau de bord se remplit avec les réclamations triées par priorité.",
-      "ex": "Exemple"
-    }
-  },
-  {
-    "id": "w-odoo",
-    "group": "processus",
-    "title": "Votre ERP Odoo, architecturé selon vos métiers",
-    "meta": "Offre · ERP et CRM",
-    "paras": [
-      "Je pars de la façon dont votre entreprise travaille, ventes, achats, stock, facturation, équipes, pour choisir les modules Odoo utiles, les configurer et les relier entre eux. Vous équipez l'entreprise d'un seul outil au lieu de cinq.",
-      "Ensuite j'y branche l'IA : une demande de devis reçue par mail devient une opportunité dans le CRM, liée au bon client, avec un devis préparé que votre commercial n'a plus qu'à vérifier."
-    ],
-    "tags": [
-      "Odoo",
-      "ERP",
-      "CRM",
-      "Architecture",
-      "Agent IA",
-      "MCP"
-    ],
-    "demo": {
-      "name": "odoo",
-      "className": "d-odoo",
-      "label": "Démonstration : dans un ERP Odoo avec les modules CRM, Ventes, Stock et Facturation, un mail de demande de devis arrive, l'IA crée l'opportunité Hôtel Atlas, la qualifie, vérifie le stock puis la passe en proposition avec un devis à vérifier.",
-      "ex": "Exemple"
-    }
-  },
-  {
-    "id": "w-immo",
-    "themes": ["agents"],
-    "group": "travaux",
-    "title": "Agents IA pour agences immobilières",
-    "meta": "Freelance · 2024 à 2026",
-    "paras": [
-      "Des agents IA connectés au CRM d'agences immobilières. Les agents immobiliers les pilotent depuis WhatsApp et leur délèguent des tâches qu'ils faisaient auparavant à la main.",
-      "J'ai écrit le serveur MCP qui expose toutes les actions du CRM sous forme d'outils appelés via ses API, la couche sécurisée qui stocke les identifiants de chaque agent immobilier et exécute les appels authentifiés, et un agent personnalisé pour chaque utilisateur, avec sa mémoire et son contexte."
-    ],
-    "tags": [
-      "MCP",
-      "Tool calling",
-      "Python",
-      "Node.js",
-      "WhatsApp",
-      "Architecture orientée services"
-    ],
-    "demo": {
-      "name": "immo",
-      "className": "d-immo",
-      "label": "Démonstration : un agent immobilier demande sur WhatsApp l'appartement 308 Hills, l'IA appelle le CRM via le serveur MCP et la couche sécurisée, puis lui renvoie les détails de l'appartement.",
-      "ex": "Exemple"
-    }
-  },
-  {
-    "id": "w-ca",
-    "themes": ["assistants", "data"],
-    "group": "travaux",
-    "title": "Assistant IA sur la qualité des données",
-    "meta": "Crédit Agricole · stage 2026",
-    "paras": [
-      "J'ai conçu de bout en bout un assistant à base de LLM qui répond aux questions des agents sur la qualité des données. Ce n'est pas un RAG : les KPI sont donnés au modèle dans son contexte.",
-      "Ces KPI viennent des pipelines que j'ai construits. Ils chargent environ 48 millions de lignes par jour dans un data lake Azure (ADLS), puis des notebooks Databricks / Spark en tirent les KPI de volume, de complétude et de régularité des arrivées. Une alerte se déclenche quand le volume d'un domaine baisse par rapport à son propre historique, et un tableau de bord Power BI sert à superviser l'ingestion."
-    ],
-    "tags": [
-      "Azure",
-      "ADLS",
-      "Databricks",
-      "Spark",
-      "Delta",
-      "Power BI",
-      "LLM"
-    ],
-    "demo": {
-      "name": "ca",
-      "className": "d-ca",
-      "label": "Démonstration : les données arrivent dans le data lake, le volume d'un domaine passe sous son historique, une alerte se déclenche et l'assistant explique pourquoi à partir des KPI.",
-      "ex": "Exemple"
-    }
-  },
-  {
-    "id": "w-nomen",
-    "themes": ["assistants"],
-    "group": "travaux",
-    "title": "Classification des emplois selon une nomenclature",
+    "id": "w-rag",
+    "themes": ["ia"],
+    "title": "Classification des emplois par RAG et reranker",
     "meta": "Haut Commissariat au Plan · stage 2026",
     "paras": [
-      "Pour classer un type d'emploi, un RAG extrait les 10 candidats les plus proches depuis la nomenclature stockée dans un fichier JSON, puis un reranker BGE retient le plus compatible."
+      "Pour classer un type d'emploi déclaré selon la nomenclature officielle, un RAG extrait les 10 candidats les plus proches depuis la nomenclature stockée dans un fichier JSON.",
+      "Un reranker BGE relit ensuite chaque candidat face à la saisie et retient le plus compatible : la recherche ratisse large, le reranker tranche."
     ],
-    "tags": [
-      "RAG",
-      "BGE reranker",
-      "Python"
-    ],
+    "tags": ["RAG", "BGE reranker", "Python"],
     "demo": {
       "name": "nomen",
       "className": "d-nomen",
@@ -143,23 +38,14 @@ export const WORKS = [
   },
   {
     "id": "w-hcp",
-    "themes": ["assistants"],
-    "group": "travaux",
-    "title": "Assistant IA sur les statistiques de l'HCP",
+    "themes": ["ia"],
+    "title": "Assistant RAG des enquêteurs de l'HCP, sur un LLM local",
     "meta": "Haut Commissariat au Plan · stage 2026",
     "paras": [
       "Un assistant basé sur un LLM local avec une architecture RAG : on lui demande par exemple le chômage dans une ville, il retrouve les documents de l'HCP qui en parlent, en fait la synthèse et calcule le résultat à partir de leur contenu.",
-      "Il fait partie d'une application web et mobile que j'ai développée entièrement : backend en C avec PostgreSQL, microservices conteneurisés avec Docker et communiquant en gRPC."
+      "Le modèle tourne en local : les documents ne partent pas chez un fournisseur extérieur. L'assistant est un des microservices de l'application de collecte, et parle aux autres en gRPC."
     ],
-    "tags": [
-      "C",
-      "PostgreSQL",
-      "Docker",
-      "gRPC",
-      "Microservices",
-      "LLM local",
-      "RAG"
-    ],
+    "tags": ["LLM local", "RAG", "gRPC", "Docker"],
     "demo": {
       "name": "hcp",
       "className": "d-hcp",
@@ -168,47 +54,48 @@ export const WORKS = [
     }
   },
   {
-    "id": "w-osint",
-    "themes": ["agents"],
-    "group": "travaux",
-    "title": "Outil d'OSINT pour journalistes",
-    "meta": "Projet · Python et LLM",
+    "id": "w-immo",
+    "themes": ["ia", "apps"],
+    "title": "Agents IA et serveur MCP pour agences immobilières",
+    "meta": "Freelance · 2024 à 2026",
     "paras": [
-      "On lui donne un nom et un contexte, il reconstitue le parcours public de la personne sous forme de graphe. L'IA planifie les recherches, les lance sur SearXNG ou Bright Data, interroge les sources officielles comme Légifrance, Pappers, la HATVP et les PDF publics, trie les résultats et en extrait les faits.",
-      "Chaque lien est recoupé : confirmé par plusieurs sources, source unique ou contradictoire. La déontologie est dans le code : uniquement des faits d'intérêt public, jamais d'adresse, de téléphone ni de proches, et les sites de courtiers de données sont bloqués. Le modèle tourne en local avec Ollama ou via Claude, et une mémoire évite de reposer deux fois la même requête."
+      "Des agents IA connectés au CRM d'agences immobilières. Les agents immobiliers les pilotent depuis WhatsApp et leur délèguent des tâches qu'ils faisaient auparavant à la main.",
+      "J'ai écrit le serveur MCP qui expose toutes les actions du CRM sous forme d'outils appelés via ses API, la couche sécurisée qui stocke les identifiants de chaque agent immobilier et exécute les appels authentifiés, et un agent personnalisé pour chaque utilisateur, avec sa mémoire et son contexte."
     ],
-    "tags": [
-      "Python",
-      "OSINT",
-      "SearXNG",
-      "Bright Data",
-      "Ollama",
-      "Claude",
-      "Graphe"
-    ],
+    "tags": ["MCP", "Tool calling", "Python", "Node.js", "Architecture orientée services"],
     "demo": {
-      "name": "osint",
-      "className": "d-osint",
-      "label": "Démonstration : pour une personne fictive, l'outil lance des recherches dans Pappers, Légifrance et des PDF publics, écarte un annuaire de données personnelles, puis le graphe du parcours se construit avec des liens confirmés, à source unique ou contradictoires.",
-      "ex": "Exemple · personne fictive"
+      "name": "immo",
+      "className": "d-immo",
+      "label": "Démonstration : un agent immobilier demande sur WhatsApp l'appartement 308 Hills, l'IA appelle le CRM via le serveur MCP et la couche sécurisée, puis lui renvoie les détails de l'appartement.",
+      "ex": "Exemple"
+    }
+  },
+  {
+    "id": "w-ca",
+    "themes": ["ia"],
+    "title": "Assistant LLM sur la qualité des données",
+    "meta": "Crédit Agricole · stage 2026",
+    "paras": [
+      "J'ai conçu de bout en bout un assistant à base de LLM qui répond aux questions des agents sur la qualité des données. Il est en service auprès d'eux. Ce n'est pas un RAG : les KPI sont donnés au modèle dans son contexte.",
+      "Ces KPI viennent des pipelines que j'ai construits, qui chargent environ 48 millions de lignes par jour dans un data lake Azure, puis des notebooks Databricks / Spark qui calculent le volume, la complétude et la régularité des arrivées."
+    ],
+    "tags": ["LLM", "Azure", "Databricks", "Spark", "Power BI"],
+    "demo": {
+      "name": "ca",
+      "className": "d-ca",
+      "label": "Démonstration : les données arrivent dans le data lake, le volume d'un domaine passe sous son historique, une alerte se déclenche et l'assistant explique pourquoi à partir des KPI.",
+      "ex": "Exemple"
     }
   },
   {
     "id": "w-study",
-    "themes": ["assistants"],
-    "group": "travaux",
+    "themes": ["ia", "apps"],
     "title": "Plateforme d'aide aux études par l'IA",
     "meta": "Projet académique",
     "paras": [
-      "Une plateforme qui regroupe les dossiers de cours des étudiants pour les aider dans leurs études. L'agent répond directement quand il le peut, et n'appelle le RAG via MCP que quand la question porte sur les cours."
+      "Une plateforme qui regroupe les dossiers de cours des étudiants, en Node.js avec un backend Spring Boot. L'agent répond directement quand il le peut, et n'appelle le RAG via MCP que quand la question porte sur les cours : la recherche ne tourne que quand elle sert."
     ],
-    "tags": [
-      "RAG",
-      "MCP",
-      "Node.js",
-      "Spring Boot",
-      "Architecture orientée services"
-    ],
+    "tags": ["RAG", "MCP", "Node.js", "Spring Boot", "Architecture orientée services"],
     "demo": {
       "name": "study",
       "className": "d-study",
@@ -218,19 +105,13 @@ export const WORKS = [
   },
   {
     "id": "w-shop",
-    "themes": ["agents"],
-    "group": "travaux",
-    "title": "Assistant d'achat en chat sur un site de vente",
+    "themes": ["apps"],
+    "title": "Site de vente en React et Spring Boot, avec un agent en chat",
     "meta": "Good Apps, startup · stage 2024",
     "paras": [
-      "Avec l'équipe, nous avons construit un site web pour des vendeurs, en React.js avec un serveur Spring Boot, et un agent IA en chat : le client écrit ce qu'il veut, et l'agent l'aide à retrouver l'article dans le catalogue."
+      "En équipe, nous avons construit un site web pour des vendeurs : React.js côté client, un serveur Spring Boot derrière. Un agent IA en chat aide le client : il écrit ce qu'il veut, et l'agent retrouve l'article dans le catalogue."
     ],
-    "tags": [
-      "React.js",
-      "Spring Boot",
-      "Agent IA",
-      "Architecture en couches"
-    ],
+    "tags": ["React.js", "Spring Boot", "Architecture en couches", "Agent IA"],
     "demo": {
       "name": "shop",
       "className": "d-shop",
@@ -239,66 +120,34 @@ export const WORKS = [
     }
   },
   {
-    "id": "w-bank",
-    "themes": ["data"],
-    "group": "travaux",
-    "title": "Pipeline d'avis sur les agences bancaires",
-    "meta": "Projet académique",
+    "id": "w-osint",
+    "themes": ["ia"],
+    "title": "Outil d'OSINT pour journalistes",
+    "meta": "Projet · Python et LLM",
     "paras": [
-      "Un pipeline orchestré avec Apache Airflow et Docker : collecte des avis Google Maps des agences bancaires par scraping, structuration dans PostgreSQL avec dbt, nettoyage en Python, puis analyse de sentiment par NLP pour classer les avis de chaque agence en positifs ou négatifs."
+      "On lui donne un nom et un contexte, il reconstitue le parcours public de la personne sous forme de graphe. Le LLM planifie les recherches, les lance sur SearXNG ou Bright Data, interroge Légifrance, Pappers, la HATVP et les PDF publics, puis extrait les faits.",
+      "Chaque lien est recoupé : confirmé, source unique ou contradictoire. La déontologie est dans le code : uniquement des faits d'intérêt public, sites de courtiers de données bloqués. Le modèle tourne avec Ollama en local ou via Claude ou OpenAI, et une mémoire évite de relancer deux fois la même requête."
     ],
-    "tags": [
-      "Airflow",
-      "Docker",
-      "Kafka",
-      "PostgreSQL",
-      "dbt",
-      "Python",
-      "NLP"
-    ],
+    "tags": ["Python", "LLM", "Ollama", "SearXNG", "Graphe"],
     "demo": {
-      "name": "bank",
-      "className": "d-bank",
-      "label": "Démonstration : les tâches du DAG Airflow s'exécutent l'une après l'autre, puis chaque avis est classé positif ou négatif et un bilan s'affiche par agence.",
-      "ex": "Exemple"
-    }
-  },
-  {
-    "id": "w-svm",
-    "themes": ["data"],
-    "group": "travaux",
-    "title": "Classification de tumeurs du sein",
-    "meta": "Projet académique",
-    "paras": [
-      "Un SVM à noyau non linéaire entraîné sur 500 échantillons de tumeurs du sein, bénignes et malignes, sur Databricks. Les hyperparamètres sont optimisés par grid search pour maximiser le rappel, qui atteint 0,93."
-    ],
-    "tags": [
-      "SVM",
-      "Grid search",
-      "Databricks",
-      "Python"
-    ],
-    "demo": {
-      "name": "svm",
-      "className": "d-svm",
-      "label": "Démonstration : la frontière de décision du SVM change à chaque combinaison testée par la grid search, jusqu'à la meilleure, avec un rappel de 0,93.",
-      "ex": "Points illustratifs"
+      "name": "osint",
+      "className": "d-osint",
+      "label": "Démonstration : pour une personne fictive, l'outil lance des recherches dans Pappers, Légifrance et des PDF publics, écarte un annuaire de données personnelles, puis le graphe du parcours se construit avec des liens confirmés, à source unique ou contradictoires.",
+      "ex": "Exemple · personne fictive"
     }
   }
 ];
 
 export const THEMES = [
-  ['agents', 'Agents IA'],
-  ['assistants', 'Assistants et RAG'],
-  ['data', 'Données et ML']
+  ['ia', 'LLM, RAG et agents'],
+  ['apps', 'Applications et architecture']
 ];
 
 export const TIMELINE = [
-  { when: '2026', who: 'Crédit Agricole', what: 'stage', text: 'Pipelines vers un data lake Azure, notebooks Databricks / Spark, alertes, tableau de bord Power BI et assistant IA pour les agents.' },
-  { when: '2026', who: 'Haut Commissariat au Plan', what: 'stage', text: "Application de collecte de terrain avec assistant RAG, classification d'emplois par RAG et reranker BGE, RAG local sur les documents de l'HCP." },
-  { when: '2025', who: 'Eval-Lab et Sciences Po Paris', what: 'étude sur les jeunes et les médias', text: "Enquêtes téléphoniques auprès d'étudiants, puis traitement des réponses sous Excel : moyenne, réponses dominantes et écart-type." },
-  { when: '2024 à 2026', who: 'Ingénieur IA freelance', text: "Agents IA connectés au CRM d'agences immobilières, agents commerciaux avec base de connaissances, sites web en Node.js et Spring Boot." },
-  { when: '2024', who: 'Good Apps', what: 'stage en startup', text: 'Site vendeur en React.js et Spring Boot avec un agent IA qui agit sur le site.' },
+  { when: '2026', who: 'Crédit Agricole', what: 'stage', text: "Assistant LLM en service auprès des agents, pipelines vers un data lake Azure, notebooks Databricks / Spark et tableau de bord Power BI." },
+  { when: '2026', who: 'Haut Commissariat au Plan', what: 'stage', text: "Application web et mobile de collecte développée entièrement : backend en C, PostgreSQL, microservices Docker en gRPC, assistant RAG sur LLM local." },
+  { when: '2024 à 2026', who: 'Ingénieur IA freelance', text: "Agents IA et serveur MCP branchés sur le CRM d'agences immobilières, sites web en Node.js et Spring Boot." },
+  { when: '2024', who: 'Good Apps', what: 'stage en startup', text: 'Site vendeur en React.js et Spring Boot, en équipe, avec un agent IA en chat.' },
   { when: 'Formation', who: 'INSEA', text: "Grande école d'ingénieurs réputée pour son enseignement de la statistique." }
 ];
 

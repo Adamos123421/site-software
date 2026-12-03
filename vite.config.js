@@ -9,7 +9,7 @@ const apiTarget = process.env.API_TARGET || 'https://backend-de-mon-site.fly.dev
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 8766,
+    port: 8767,
     strictPort: true,
     proxy: { '/api': { target: apiTarget, changeOrigin: true } }
   }
