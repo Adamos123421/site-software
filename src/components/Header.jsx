@@ -2,8 +2,8 @@ import { useActiveSection } from '../hooks.js';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const LINKS = [
-  ['offre', 'Offres', ['offre']],
-  ['travaux', 'Réalisations', ['travaux', 'processus']],
+  ['competences', 'Compétences', ['competences']],
+  ['travaux', 'Réalisations', ['travaux']],
   ['parcours', 'Parcours', ['parcours']],
   ['contact', 'Contact', ['contact']]
 ];
