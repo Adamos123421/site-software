@@ -95,6 +95,57 @@ function rel(root, el) {
 
 export const DEMOS = {
 
+  /* CI/CD of this site's API: a push breaks a test and nothing ships, the fix ships. */
+  cicd: {
+    runs: [
+      { sha: 'a41c9e2', msg: 'budget : réserver les tokens avant l\'appel', fail: 'échec : a failed model call gives the tokens back', passed: 18 },
+      { sha: '7d03b5f', msg: 'budget : rendre les tokens d\'un appel échoué', passed: 19 }
+    ],
+    clear(s) {
+      for (let i = 1; i <= 5; i++) s.$('j' + i).classList.remove('run', 'done', 'bad', 'dim');
+      s.$('tests').textContent = 'node --test';
+      s.$('out').classList.remove('on', 'bad');
+      s.$('out').textContent = '';
+    },
+    reset(s) { s.$('commits').innerHTML = ''; s.$('runh').textContent = 'Pipeline'; this.clear(s); },
+    async play(s) {
+      for (const [n, r] of this.runs.entries()) {
+        if (n) { await s.wait(2200); this.clear(s); }
+        const li = document.createElement('li');
+        li.innerHTML = '<code></code><span></span>';
+        li.querySelector('code').textContent = r.sha;
+        li.querySelector('span').textContent = r.msg;
+        s.$('commits').prepend(li);
+        await raf(); li.classList.add('on');
+        s.$('runh').textContent = `Pipeline · ${r.sha}`;
+        await s.wait(500);
+        for (let i = 1; i <= 5; i++) {
+          const j = s.$('j' + i);
+          j.classList.add('run');
+          if (i === 2) {
+            for (let t = 0; t <= r.passed; t++) { s.$('tests').textContent = `${t} sur 19 réussis`; await s.wait(45); }
+            if (r.fail) s.$('tests').textContent = `${r.passed} sur 19 · 1 échoué`;
+          } else await s.wait(i === 3 || i === 4 ? 800 : 500);
+          j.classList.remove('run');
+          if (r.fail && i === 2) {
+            j.classList.add('bad');
+            for (let k = 3; k <= 5; k++) s.$('j' + k).classList.add('dim');
+            li.classList.add('bad');
+            s.$('out').textContent = `${r.fail}. Rien n'est déployé.`;
+            s.$('out').classList.add('bad', 'on');
+            break;
+          }
+          j.classList.add('done');
+        }
+        if (!r.fail) {
+          li.classList.add('good');
+          s.$('out').textContent = 'En ligne : /api/health répond 200.';
+          s.on('out');
+        }
+      }
+    }
+  },
+
   /* One Scrum iteration of the DonProche project, with the figures of its sprint 1 report.
      The days the stories start and finish are illustrative; the totals are the real ones. */
   scrum: {
