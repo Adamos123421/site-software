@@ -1,6 +1,6 @@
 /* All the text of the site. Change a sentence here and every place that shows it follows. */
 
-export const EMAIL = 'adamsirri45@gmail.com';
+export const EMAIL = 'contact@adamsirri.com';
 
 /* What I can do, each pointing to the work that proves it. */
 export const SKILLS = [
