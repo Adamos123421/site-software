@@ -18,7 +18,7 @@ export const CONSOLE = [
   ['09:41', 'RAG', '10 candidats remontés, le reranker BGE retient Coursier'],
   ['09:42', 'MCP', 'crm.get_property appelé, fiche 308 Hills renvoyée'],
   ['09:43', 'LLM', 'Taux de chômage à Fès calculé à partir des documents'],
-  ['09:44', 'OSINT', 'Annuaire de données personnelles bloqué', true],
+  ['09:44', 'OSINT', 'Parcours public reconstitué, chaque lien recoupé'],
   ['09:45', 'Spring', 'Théière en argent trouvée dans le catalogue']
 ];
 
@@ -203,7 +203,7 @@ export const WORKS = [
     "demo": {
       "name": "osint",
       "className": "d-osint",
-      "label": "Démonstration : pour une personne fictive, l'outil lance des recherches dans Pappers, Légifrance et des PDF publics, écarte un annuaire de données personnelles, puis le graphe du parcours se construit avec des liens confirmés, à source unique ou contradictoires.",
+      "label": "Démonstration : pour une personne fictive, l'outil lance des recherches dans Pappers, Légifrance et des PDF publics, puis le graphe du parcours se construit avec des liens confirmés, à source unique ou contradictoires.",
       "ex": "Exemple · personne fictive"
     }
   }
