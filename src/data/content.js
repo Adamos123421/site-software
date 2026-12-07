@@ -220,7 +220,8 @@ export const TIMELINE = [
   { when: '2026', who: 'Haut Commissariat au Plan', what: 'stage', text: "Application web et mobile de collecte développée entièrement : backend en C, PostgreSQL, microservices Docker en gRPC, assistant RAG sur LLM local." },
   { when: '2024 à 2026', who: 'Ingénieur IA freelance', text: "Agents IA et serveur MCP branchés sur le CRM d'agences immobilières, sites web en Node.js et Spring Boot." },
   { when: '2024', who: 'Good Apps', what: 'stage en startup', text: 'Site vendeur en React.js et Spring Boot, en équipe, avec un agent IA en chat.' },
-  { when: 'Formation', who: 'INSEA', text: "Grande école d'ingénieurs réputée pour son enseignement de la statistique." }
+  { when: 'Formation', who: 'INSEA', text: "Grande école d'ingénieurs réputée pour son enseignement de la statistique." },
+  { when: 'Expérience', who: 'Deloitte', what: 'ERP', text: 'Missions sur des projets ERP.' }
 ];
 
 export const ENGAGEMENTS = [
