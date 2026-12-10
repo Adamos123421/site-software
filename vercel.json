@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/grafana", "destination": "https://air.adamsirri.com/grafana/" },
+    { "source": "/grafana/:path*", "destination": "https://air.adamsirri.com/grafana/:path*" }
+  ]
+}
